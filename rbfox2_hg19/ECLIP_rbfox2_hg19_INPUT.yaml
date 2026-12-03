@@ -1,0 +1,63 @@
+#!/usr/bin/env eCLIP_singleend
+
+### eCLIP_singleend ###
+### wf_get_peaks_scatter_se.cwl ###
+
+dataset: "RBFOX2"
+
+species: hg19
+
+chrom_sizes:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/hg19.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/star_2_7_6a_gencode19_sjdb/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/star_2_7_homo_sapiens_repbase_fixed_v2
+
+samples:
+  - 
+    - ip_read:
+      name: IP1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220419_encode5_cardiomyc_clips/220404_SB_SP_XP_1/fastqs/JM-Cardiomyo-IP1_S42_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRNA2_adapters.fasta
+
+    - input_read:
+      name: IN1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220419_encode5_cardiomyc_clips/220404_SB_SP_XP_1/fastqs/JM-Cardiomyo-IN1_S41_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRiL19_adapters.fasta
+  - 
+    - ip_read:
+      name: IP2
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220419_encode5_cardiomyc_clips/220404_SB_SP_XP_1/fastqs/JM-Cardiomyo-IP2_S44_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRNA2_adapters.fasta
+
+    - input_read:
+      name: IN1
+      read1:
+        class: File
+        path: /projects/ps-yeolab4/seqdata/20220419_encode5_cardiomyc_clips/220404_SB_SP_XP_1/fastqs/JM-Cardiomyo-IN1_S41_L002_R1_001.fastq.gz
+      adapters:
+        class: File
+        path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/InvRiL19_adapters.fasta
+
+blacklist_file:
+  class: File
+  path: /projects/ps-yeolab4/software/eclip/0.7.0/examples/inputs/eCLIP_blacklistregions.hg19.bed
+

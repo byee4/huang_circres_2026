@@ -1,0 +1,28 @@
+#!/usr/bin/env eCLIP_full_IDR_pipeline_1input_scatter
+
+species: hg19
+chrom_sizes: 
+  class: File
+  path: /projects/ps-yeolab4/software/eclipidrmergepeaks/0.1.0/examples/inputs/hg19.chrom.sizes
+samples:
+  - 
+    - name: IP1
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/stefan_rbfox2_20220419/temporary_data/rbfox2_hg19/results/RBFOX2.IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/stefan_rbfox2_20220419/temporary_data/rbfox2_hg19/results/RBFOX2.IN1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/stefan_rbfox2_20220419/temporary_data/rbfox2_hg19/results/RBFOX2.IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
+    - name: IP2
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/stefan_rbfox2_20220419/temporary_data/rbfox2_hg19/results/RBFOX2.IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/stefan_rbfox2_20220419/temporary_data/rbfox2_hg19/results/RBFOX2.IN1.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/stefan_rbfox2_20220419/temporary_data/rbfox2_hg19/results/RBFOX2.IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed

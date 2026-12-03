@@ -1,0 +1,115 @@
+track 20220427-stefan-hms-rbox2
+shortLabel 20220427-stefan-hms-rbox2
+longLabel 20220427-stefan-hms-rbox2
+superTrack on
+
+track RBFOX2.IN1.umi
+shortLabel RBFOX2.IN1.umi
+longLabel RBFOX2.IN1.umi
+type bigWig
+visibility full
+alwaysZero on
+autoScale on
+aggregate transparentOverlay
+showSubtrackColorOnUi on
+parent 20220427-stefan-hms-rbox2
+container multiWig
+
+    track RBFOX2.IN1.umi.norm.neg.bw
+    bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IN1.umi.r1.fq.genome-mappedSoSo.rmDupSo.norm.neg.bw
+    shortLabel RBFOX2.IN1.umi.norm.neg.bw
+    longLabel RBFOX2.IN1.umi.norm.neg.bw
+    type bigWig
+    color 100,0,0
+    parent RBFOX2.IN1.umi
+
+    track RBFOX2.IN1.umi.norm.pos.bw
+    bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IN1.umi.r1.fq.genome-mappedSoSo.rmDupSo.norm.pos.bw
+    shortLabel RBFOX2.IN1.umi.norm.pos.bw
+    longLabel RBFOX2.IN1.umi.norm.pos.bw
+    type bigWig
+    color 0,100,0
+    parent RBFOX2.IN1.umi
+
+track RBFOX2.IP1.umi
+shortLabel RBFOX2.IP1.umi
+longLabel RBFOX2.IP1.umi
+type bigWig
+visibility full
+alwaysZero on
+autoScale on
+aggregate transparentOverlay
+showSubtrackColorOnUi on
+parent 20220427-stefan-hms-rbox2
+container multiWig
+
+    track RBFOX2.IP1.umi.norm.neg.bw
+    bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.norm.neg.bw
+    shortLabel RBFOX2.IP1.umi.norm.neg.bw
+    longLabel RBFOX2.IP1.umi.norm.neg.bw
+    type bigWig
+    color 100,0,0
+    parent RBFOX2.IP1.umi
+
+    track RBFOX2.IP1.umi.norm.pos.bw
+    bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.norm.pos.bw
+    shortLabel RBFOX2.IP1.umi.norm.pos.bw
+    longLabel RBFOX2.IP1.umi.norm.pos.bw
+    type bigWig
+    color 0,100,0
+    parent RBFOX2.IP1.umi
+
+track RBFOX2.IP2.umi
+shortLabel RBFOX2.IP2.umi
+longLabel RBFOX2.IP2.umi
+type bigWig
+visibility full
+alwaysZero on
+autoScale on
+aggregate transparentOverlay
+showSubtrackColorOnUi on
+parent 20220427-stefan-hms-rbox2
+container multiWig
+
+    track RBFOX2.IP2.umi.norm.neg.bw
+    bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.norm.neg.bw
+    shortLabel RBFOX2.IP2.umi.norm.neg.bw
+    longLabel RBFOX2.IP2.umi.norm.neg.bw
+    type bigWig
+    color 100,0,0
+    parent RBFOX2.IP2.umi
+
+    track RBFOX2.IP2.umi.norm.pos.bw
+    bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.norm.pos.bw
+    shortLabel RBFOX2.IP2.umi.norm.pos.bw
+    longLabel RBFOX2.IP2.umi.norm.pos.bw
+    type bigWig
+    color 0,100,0
+    parent RBFOX2.IP2.umi
+
+track IP1.vs.IP2.bb
+bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/IP1.vs.IP2.sorted.fx.bb
+shortLabel IP1.vs.IP2.bb
+longLabel IP1.vs.IP2.bb
+type bigBed
+visibility full
+color 100,0,0
+parent 20220427-stefan-hms-rbox2
+
+track RBFOX2.IP1.umi.bb
+bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IP1.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.sorted.blacklist-removed.fx.bb
+shortLabel RBFOX2.IP1.umi.bb
+longLabel RBFOX2.IP1.umi.bb
+type bigBed
+visibility full
+color 100,0,0
+parent 20220427-stefan-hms-rbox2
+
+track RBFOX2.IP2.umi.bb
+bigDataUrl http://s3-us-west-2.amazonaws.com/yeolab-trackhubs/20220427-stefan-hms-rbox2/hg19/RBFOX2.IP2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.normed.compressed.sorted.blacklist-removed.fx.bb
+shortLabel RBFOX2.IP2.umi.bb
+longLabel RBFOX2.IP2.umi.bb
+type bigBed
+visibility full
+color 100,0,0
+parent 20220427-stefan-hms-rbox2

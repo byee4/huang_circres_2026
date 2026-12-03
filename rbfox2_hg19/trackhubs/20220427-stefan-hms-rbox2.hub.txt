@@ -1,0 +1,5 @@
+hub 20220427-stefan-hms-rbox2
+shortLabel 20220427-stefan-hms-rbox2
+longLabel 20220427-stefan-hms-rbox2
+genomesFile 20220427-stefan-hms-rbox2.genomes.txt
+email user@example.com
