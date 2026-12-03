@@ -80,3 +80,10 @@ deposited in GEO but was not used by the analyses here. SRA read counts match th
   that `scripts` symlink target no longer exists on TSCC. The annotator is a Yeo lab tool, not part of this repo.
 - Raw data on TSCC: eCLIP FASTQs `/tscc/projects/ps-yeolab4/seqdata/20220419_encode5_cardiomyc_clips/220404_SB_SP_XP_1/fastqs/`;
   eCLIP outputs `/tscc/projects/ps-yeolab3/bay001/stefan_rbfox2_20220419/permanent_data/rbfox2_hg19/`.
+  eCLIP FASTQs and processed bed are in GEO GSE310128 (IP3 FASTQ is not).
+  RNA-seq FASTQs for GSE310127 (in GEO): `/tscc/projects/ps-yeolab4/seqdata/20221208_harvard_childrens_rnaseq/30-749809863/00_fastq/`;
+  the GEO count/TPM matrices were made by co-authors and are not on TSCC. GSE335623 raw and processed data: not found on TSCC.
+- Inputs of globbing scripts at run time (April 2022): `motif_cmds.ipynb` (`inputs/*vs*.bed`), `run_annotation.sh` and
+  `run_bb.sh` (`*.vs.*bed` in the IDR results) each matched the three pairwise IDR beds IP1.vs.IP2, IP1.vs.IP3 and
+  IP2.vs.IP3; `run_maketrackhubs.sh` (`inputs/*`) read 14 files: IN1/IP1/IP2/IP3 pos/neg bigWigs, per-replicate peak
+  bigBeds for IP1-IP3 and the three IDR bigBeds. Only the IP1.vs.IP2 outputs feed the paper.
