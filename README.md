@@ -41,8 +41,7 @@ deposited in GEO but was not used by the analyses here. SRA read counts match th
 | `02_annotations/reformat_annotations.ipynb` | Reformats annotated peaks to a table (chrom, start, end, log10p, log2fold, strand, genename, region) | Peak annotation table delivered to co-authors (probable source of Table S3 peak list) |
 | `01_motif_analysis/motif_cmds.ipynb`, `01_motif_analysis/bash_scripts/motif_analysis.sh` | HOMER de novo motif analysis of IDR peaks (`eclipanalysis/0.0.3a analyze_motifs`, hg19) | Figure 3H UGCAUG motif, "p < 1×10^−237" (confirmed) |
 | `05_GO/inputs/run_get_bound_genes.sh` | Unique gene names of bound peaks | Gene list given to co-authors for GO (Figure 3I, "963 genes", probable) |
-| `rbfox2_hg19/adhoc/run_bb.sh` | Converts IDR peak beds to bigBed for the browser | eCLIP browser tracks (probable) |
-| `rbfox2_hg19/trackhubs/` (`run_maketrackhubs.sh`, `hg19/trackDb.txt`, hub and genomes files) | UCSC track hub of eCLIP IP/input bigWigs and peak bigBeds | eCLIP IP / input tracks in Figures 4C and 5B (probable) |
+| `rbfox2_hg19/trackhubs/` (`run_maketrackhubs.sh`, `hg19/trackDb.txt`, hub and genomes files) | UCSC track hub (hg19, April 2022) of eCLIP IP/input bigWigs and peak bigBeds | eCLIP IP / input tracks in Figures 4C and 5B (possible, unverified; see notes) |
 
 ## Tools and versions
 
@@ -72,7 +71,9 @@ deposited in GEO but was not used by the analyses here. SRA read counts match th
   introns ... 12.4%, were observed in 3′UTRs".
 - Gene count: the gene list from `run_get_bound_genes.sh` has 964 distinct gene names (plus a header line and a
   blank entry for 2 intergenic peaks). Results say "2,966 high-confidence peaks in 963 genes"; the one-gene
-  difference probably comes from identifier mapping in the co-authors' GO tool.
+  difference probably comes from identifier mapping in the co-authors' GO tool. The list holds non-standard entries that
+  a GO tool may drop or merge: `5S_rRNA`, `Y_RNA`, 16 pipe-joined names from overlapping annotations (e.g.
+  `RBFADN|RP11-795F19.5`, `SLC39A3|AC006538.4`) and clone IDs such as `RP11-*` / `CTD-*`.
 - The eCLIP run also included a third IP library (IP3) that was not published. The first commit holds the files
   as run; the second commit removes IP3 from the manifests, scripts and track hub. Pairwise IDR runs with IP3
   (IP1 vs IP3, IP2 vs IP3) were dropped for the same reason.
@@ -83,7 +84,14 @@ deposited in GEO but was not used by the analyses here. SRA read counts match th
   eCLIP FASTQs and processed bed are in GEO GSE310128 (IP3 FASTQ is not).
   RNA-seq FASTQs for GSE310127 (in GEO): `/tscc/projects/ps-yeolab4/seqdata/20221208_harvard_childrens_rnaseq/30-749809863/00_fastq/`;
   the GEO count/TPM matrices were made by co-authors and are not on TSCC. GSE335623 raw and processed data: not found on TSCC.
-- Inputs of globbing scripts at run time (April 2022): `motif_cmds.ipynb` (`inputs/*vs*.bed`), `run_annotation.sh` and
-  `run_bb.sh` (`*.vs.*bed` in the IDR results) each matched the three pairwise IDR beds IP1.vs.IP2, IP1.vs.IP3 and
+- Inputs of globbing scripts at run time (April 2022): `motif_cmds.ipynb` (`inputs/*vs*.bed`), `run_annotation.sh`
+  (`*.vs.*bed` in the IDR results) each matched the three pairwise IDR beds IP1.vs.IP2, IP1.vs.IP3 and
   IP2.vs.IP3; `run_maketrackhubs.sh` (`inputs/*`) read 14 files: IN1/IP1/IP2/IP3 pos/neg bigWigs, per-replicate peak
   bigBeds for IP1-IP3 and the three IDR bigBeds. Only the IP1.vs.IP2 outputs feed the paper.
+- Figures 4C and 5B eCLIP tracks: the legends show the eCLIP IP and input tracks inside the co-authors' sashimi plots
+  ("Numbers on tracks indicate normalized read counts"), and the GEO text says tracks were viewed in IGV. On
+  2025-12-02 B. Yee shared the eCLIP FASTQs with the co-authors (`/tscc/projects/ps-yeolab5/share/bay001/stefan_rbfox2_20220419/for_harvard_childrens/`),
+  so the figure tracks may come from the co-authors' own hg38 reprocessing rather than this hg19 hub. Check: compare
+  the genome build and coordinates in the Figure 4C/5B source files with hg19; if they are hg38, the hub did not feed
+  the figures. The hub's IDR bigBed (`IP1.vs.IP2.sorted.fx.bb`, md5 `bdfe8efef1f7fc834ef16b54d64bdfbe`) was written by
+  the IDR pipeline itself (2022-04-25).
