@@ -38,7 +38,7 @@ deposited in GEO but was not used by the analyses here. SRA read counts match th
 | `rbfox2_hg19/IDR/rbfox2_cardiomyocyte_1input.yaml` | IDR merge-peaks pipeline v0.1.0 (`wf_full_IDR_pipeline_1input_scatter`) manifest, IP1 vs IP2 with one shared input | `GSE310128_IP1.vs.IP2.bed.gz` (confirmed, md5); "2,966 high-confidence peaks" (Results) |
 | `02_annotations/run_annotation.sh` | Annotates IDR peaks with genomic regions (Yeo lab `annotate_peaks_bedformat_v29.pl`, GENCODE 19) | Input to region distribution and gene list |
 | `02_annotations/identify_region_distribution.ipynb` | Region counts / pie chart of peaks with -log10(p) >= 3 and log2FC >= 3 | Figure 3H region distribution; "57.1% in distal" / "15.1% ... proximal" / "12.4% ... 3′UTRs" (confirmed, see notes) |
-| `02_annotations/reformat_annotations.ipynb` | Reformats annotated peaks to a table (chrom, start, end, log10p, log2fold, strand, genename, region) | Peak annotation table delivered to co-authors (probable source of Table S3 peak list) |
+| `02_annotations/reformat_annotations.ipynb` | Reformats annotated peaks to a table (chrom, start, end, log10p, log2fold, strand, genename, region) | Table S3 sheet 1 "eCLIP enriched peaks" (confirmed: identical row for row, see notes) |
 | `01_motif_analysis/motif_cmds.ipynb`, `01_motif_analysis/bash_scripts/motif_analysis.sh` | HOMER de novo motif analysis of IDR peaks (`eclipanalysis/0.0.3a analyze_motifs`, hg19) | Figure 3H UGCAUG motif, "p < 1×10^−237" (confirmed) |
 | `05_GO/inputs/run_get_bound_genes.sh` | Unique gene names of bound peaks | Gene list given to co-authors for GO (Figure 3I, "963 genes", probable) |
 | `rbfox2_hg19/trackhubs/` (`run_maketrackhubs.sh`, `hg19/trackDb.txt`, hub and genomes files) | UCSC track hub (hg19, April 2022) of eCLIP IP/input bigWigs and peak bigBeds | eCLIP IP / input tracks in Figures 4C and 5B (possible, unverified; see notes) |
@@ -71,9 +71,15 @@ deposited in GEO but was not used by the analyses here. SRA read counts match th
   introns ... 12.4%, were observed in 3′UTRs".
 - Gene count: the gene list from `run_get_bound_genes.sh` has 964 distinct gene names (plus a header line and a
   blank entry for 2 intergenic peaks). Results say "2,966 high-confidence peaks in 963 genes"; the one-gene
-  difference probably comes from identifier mapping in the co-authors' GO tool. The list holds non-standard entries that
+  difference is not in Table S3, which also has 964 distinct names. The list holds non-standard entries that
   a GO tool may drop or merge: `5S_rRNA`, `Y_RNA`, 16 pipe-joined names from overlapping annotations (e.g.
   `RBFADN|RP11-795F19.5`, `SLC39A3|AC006538.4`) and clone IDs such as `RP11-*` / `CTD-*`.
+- Table S3 (checked 2026-12-03 against `circres-2025-328084-s03.xlsx`): sheet 1 has the same 2,966 peaks as
+  `IP1.vs.IP2.bed.annotated.tsv`, in the same order, with identical coordinates, strand, region, log10p and log2fold
+  (differences < 2e-14). Only 10 gene-name cells differ, all Excel autoconversion: SEPT2 became the date 2022-09-02,
+  and MLF1, DKK3, ARL15 and SOS1 became "MLF 1.00", "DKK 3.00", "ARL 15.00" and "SOS 1". Sheet 2 (GO, Fig 3I) is
+  clusterProfiler output with 788 genes mapped (GeneRatio x/788), 298 terms; all 521 genes named in those terms are in
+  the 964-name list.
 - The eCLIP run also included a third IP library (IP3) that was not published. The first commit holds the files
   as run; the second commit removes IP3 from the manifests, scripts and track hub. Pairwise IDR runs with IP3
   (IP1 vs IP3, IP2 vs IP3) were dropped for the same reason.
